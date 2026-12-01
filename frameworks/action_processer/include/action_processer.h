@@ -32,6 +32,8 @@ public:
     ~ActionProcesser() = default;
 
     bool IsRunning();
+    bool IsPending();
+    void SetPending(bool pending);
     void AddAction(std::unique_ptr<IAction> action);
     void Start();
     bool Stop();
@@ -46,6 +48,7 @@ private:
     std::deque<std::unique_ptr<IAction>> actionQue_ {};
     std::unique_ptr<IAction> curAction_ {};
     std::atomic<bool> isRunning_ = false;
+    std::atomic<bool> isPending_ = false;
     InstallerMode installMode_ {SYS_BACKGROUND_UPDATE_MODE};
 };
 } // SysInstaller

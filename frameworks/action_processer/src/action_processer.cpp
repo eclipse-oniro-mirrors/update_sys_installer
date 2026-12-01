@@ -28,6 +28,16 @@ bool ActionProcesser::IsRunning()
     return isRunning_;
 }
 
+bool ActionProcesser::IsPending()
+{
+    return isPending_;
+}
+
+void ActionProcesser::SetPending(bool pending)
+{
+    isPending_ = pending;
+}
+
 void ActionProcesser::AddAction(std::unique_ptr<IAction> action)
 {
     std::lock_guard<std::recursive_mutex> lock(mutex_);
@@ -53,6 +63,7 @@ void ActionProcesser::Start()
     }
 
     isRunning_ = true;
+    isPending_ = false;
     statusManager_->UpdateCallback(UpdateStatus::UPDATE_STATE_ONGOING, 0, "");
     curAction_ = std::move(actionQue_.front());
     actionQue_.pop_front();
